@@ -108,6 +108,10 @@ python3 -m http.server 8765
 ## 자동 배포 (Cloudflare Pages)
 
 - 프로젝트: Cloudflare Pages **`supergreat-ai`** → 프로덕션 도메인 `https://supergreat-ai.pages.dev`
-- Git 연결: 저장소 `greenmarutech/supergreat-ai-hub` · 프로덕션 브랜치 `main`
-- 빌드 명령: 없음(빈칸) · 빌드 출력 디렉터리: `/`
+- Git 연결 설정값: 저장소 `greenmarutech/supergreat-ai-hub` · 프로덕션 브랜치 `main` · 프레임워크 없음 · 빌드 명령 없음(빈칸) · 빌드 출력 디렉터리 `/`
 - `main`에 푸시 → 자동 배포(수십 초) → 프로덕션 도메인 반영. PR/다른 브랜치 푸시는 프리뷰 배포 URL로 미리보기.
+
+### 현재 상태 (2026-12-30)
+- GitHub `greenmarutech/supergreat-ai-hub` (Public) `main`에 v4 푸시 완료 (`aa56c39`)
+- 라이브 `supergreat-ai.pages.dev`는 아직 **v3 Direct Upload 배포본**(`index.html` + 하드코딩 `recipes.html`). 새 파일과 화면은 동일.
+- **남은 1단계(사용자 승인)**: Cloudflare 대시보드 → Workers 및 Pages → `supergreat-ai` → 설정 → 빌드 → Git 리포지토리 **연결** → Git 계정 `+ 새로운 GitHub 연결`(GitHub 로그인·승인) → 리포지토리 `greenmarutech/supergreat-ai-hub` · 프로덕션 분기 `main` · 빌드 명령 비움 · 빌드 출력 디렉터리 `/` → **연결**. 연결되면 이후 `git push`만으로 자동 배포된다.
