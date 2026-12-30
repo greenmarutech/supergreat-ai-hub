@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "recipes": [
     {
       "id": "impasto-heart",
@@ -68,6 +68,37 @@
       "checks": [
         "추후 카드 URL 교체 시 같은 프로젝트에 ZIP만 재업로드하면 동일 주소가 갱신됩니다."
       ]
+    },
+    {
+      "id": "link-hub-auto-deploy",
+      "emoji": "🔗",
+      "open": false,
+      "tag": "자동 배포",
+      "title": "코딩 없이 10초 자동 배포 링크 허브 만들기",
+      "summary": "GitHub에 파일 5개를 두고 Cloudflare Pages로 자동 배포하는 링크 허브입니다. 새 레시피는 JSON 1개 추가 → git push 로 자동 반영됩니다.",
+      "whyTitle": "왜 이 방식인가요?",
+      "why": "빌드 명령을 비우고 출력 경로를 `/` 로 두면 정적 파일이 그대로 배포됩니다. 내용이 `data/recipes.json` 과 `data/tools.json` 에 분리돼 있어, 글 추가가 코드 수정이 아니라 데이터 추가가 됩니다. 세팅·검증 약 20분, 비용 0원으로 첫 자동 배포 **HTTP 200** 과 파일 4개 해시 일치를 확인했습니다.",
+      "stepsTitle": "만드는 순서",
+      "steps": [
+        { "label": "1. 파일 5개 준비", "text": "`index.html`, `recipes.html`, `data/recipes.json`, `data/tools.json`, `README.md` 를 공개 저장소 `main` 브랜치에 둡니다." },
+        { "label": "2. Cloudflare Pages 연결", "text": "저장소를 연결하고 **빌드 명령은 비우고**, 출력 경로는 `/` 로 설정합니다." },
+        { "label": "3. 계정이 안 뜨면 Install 확인", "text": "Authorize만으로는 부족합니다. `https://github.com/apps/cloudflare-workers-and-pages/installations/new` 에서 **Only select repositories** 로 저장소 1개만 선택해 **Install & Authorize** 한 뒤, Cloudflare로 돌아가 연결을 클릭합니다." },
+        { "label": "4. 배포 확인", "text": "첫 자동 배포가 **HTTP 200** 인지, `recipes.json` 이 정상 서빙되는지 확인합니다." },
+        { "label": "5. 새 레시피 추가", "text": "`data/recipes.json` 에 객체 1개를 추가하고 `git push` 하면 자동으로 반영됩니다." }
+      ],
+      "checksTitle": "막히기 쉬운 지점 체크",
+      "checks": [
+        "드롭다운에 계정이 안 뜨면 Installed GitHub Apps에 **Cloudflare Workers and Pages** 가 설치됐는지 먼저 확인하기",
+        "저장소는 **Only select repositories** 로 필요한 1개만 선택하기",
+        "빌드 명령 비움, 출력 경로 `/` 인지 확인하기",
+        "배포 후 `recipes.json` 정상 서빙 여부 확인하기"
+      ],
+      "prompt": {
+        "label": "AI에게 그대로 시키는 프롬프트",
+        "text": "코딩 없이 자동 배포되는 링크 허브를 만들고 싶어. 구조는 `index.html`, `recipes.html`, `data/recipes.json`, `data/tools.json`, `README.md` 파일 5개로 해줘. GitHub 공개 저장소 `main` 브랜치에 두고 Cloudflare Pages로 배포하는데, 빌드 명령은 비우고 출력 경로는 `/` 로 설정해줘. 새 레시피는 `data/recipes.json` 에 객체 1개만 추가하고 `git push` 하면 자동 반영되게 해줘. Cloudflare에서 Authorize를 눌러도 계정이 안 뜨면, GitHub Apps에 Cloudflare Workers and Pages가 설치됐는지 확인하고 Only select repositories로 저장소 1개만 골라 Install & Authorize 하는 순서까지 안내해줘. 마지막으로 배포 주소가 HTTP 200인지, `recipes.json` 이 정상 서빙되는지 확인하는 방법도 알려줘.",
+        "copyLabel": "프롬프트 복사",
+        "copyToast": "프롬프트가 복사됐습니다"
+      }
     }
   ]
 }
