@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>@supergreat_ai · AI로 만드는 짧은 영상·자동화 실험실</title>
+<meta name="description" content="AI로 만드는 짧은 영상·자동화 실험실 | 제작 방법까지 그대로 공개합니다 — AI 도구, 쇼츠 프롬프트·레시피, 달그락 작업실 이모티콘, 협업 문의">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0b11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="@supergreat_ai · 링크 허브">
+<meta property="og:description" content="AI로 만드는 짧은 영상·자동화 실험실 | 제작 방법까지 그대로 공개합니다">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<!-- v3: 카드 2(인기 쇼츠 프롬프트·레시피)는 /recipes 실제 링크. 카드 1·3·4는 '연결 예정'(#) 플레이스홀더, 채널 칩 3개는 실제 채널 주소. -->
+<!-- Pretendard CDN(선택). 실패 시 시스템 한글 폰트로 자동 폴백 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5efc'/%3E%3Cstop offset='1' stop-color='%2322c7e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f5fa;
+    --ink:#121420;
+    --muted:#5c6376;
+    --faint:#858ca0;
+    --surface:#ffffff;
+    --surface-2:#f1f3f9;
+    --line:rgba(18,20,32,.08);
+    --line-strong:rgba(18,20,32,.14);
+    --shadow:0 1px 2px rgba(18,20,32,.04), 0 8px 24px rgba(18,20,32,.06);
+    --shadow-hover:0 2px 4px rgba(18,20,32,.06), 0 14px 32px rgba(80,70,200,.14);
+    --accent:#6a5bf0;
+    --accent-2:#12b5d3;
+    --glow-1:rgba(122,104,255,.20);
+    --glow-2:rgba(34,199,230,.18);
+    --grad:linear-gradient(135deg,#6d5efc 0%,#8b5cf6 45%,#22c7e6 100%);
+    --c1:#6a5bf0; --c1-bg:rgba(106,91,240,.10);
+    --c2:#0f9fc4; --c2-bg:rgba(15,159,196,.10);
+    --c3:#e0559a; --c3-bg:rgba(224,85,154,.10);
+    --c4:#12a574; --c4-bg:rgba(18,165,116,.10);
+    --toast-bg:#121420; --toast-ink:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0b11;
+      --ink:#f2f4fb;
+      --muted:#a1a8bc;
+      --faint:#7c8398;
+      --surface:#151726;
+      --surface-2:#1c1f31;
+      --line:rgba(255,255,255,.08);
+      --line-strong:rgba(255,255,255,.16);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+      --shadow-hover:0 2px 4px rgba(0,0,0,.35), 0 16px 36px rgba(90,80,255,.22);
+      --accent:#8f83ff;
+      --accent-2:#3ad4ee;
+      --glow-1:rgba(122,104,255,.22);
+      --glow-2:rgba(34,199,230,.14);
+      --c1:#a49bff; --c1-bg:rgba(124,108,255,.16);
+      --c2:#3ccbe8; --c2-bg:rgba(34,199,230,.14);
+      --c3:#ff7eb6; --c3-bg:rgba(224,85,154,.16);
+      --c4:#3ed19f; --c4-bg:rgba(18,165,116,.16);
+      --toast-bg:#f2f4fb; --toast-ink:#121420;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+      radial-gradient(58vw 42vh at 50% -6%, var(--glow-1), transparent 70%),
+      radial-gradient(46vw 34vh at 88% 8%, var(--glow-2), transparent 72%),
+      var(--bg);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size:16px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{
+    width:100%;
+    max-width:460px;
+    margin:0 auto;
+    padding:clamp(22px, 5vh, 40px) 20px 22px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ── 프로필 ── */
+  .profile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    width:100%;
+  }
+  .avatar{
+    position:relative;
+    width:88px;height:88px;
+    border-radius:50%;
+    padding:3px;
+    background:var(--grad);
+    box-shadow:0 10px 28px rgba(109,94,252,.28);
+    flex:none;
+  }
+  .avatar-in{
+    position:relative;
+    width:100%;height:100%;
+    border-radius:50%;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    border:3px solid var(--surface);
+    overflow:hidden;
+  }
+  .avatar-in::after{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 25% 15%, rgba(255,255,255,.34), transparent 55%);
+    pointer-events:none;
+  }
+  .avatar-in span{
+    position:relative;
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:-1.2px;
+    color:#fff;
+    line-height:1;
+  }
+  .spark{
+    position:absolute;
+    right:-3px;bottom:-1px;
+    width:28px;height:28px;
+    border-radius:50%;
+    background:var(--surface);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;
+    line-height:1;
+    box-shadow:0 2px 8px rgba(18,20,32,.18);
+    border:1px solid var(--line-strong);
+    z-index:2;
+  }
+  h1{
+    margin:14px 0 0;
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:-.4px;
+    line-height:1.2;
+  }
+  .bio{
+    margin:8px 0 0;
+    max-width:340px;
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.5;
+    word-break:keep-all;
+    text-wrap:balance;
+  }
+  /* 한 줄 소개는 모바일에서 두 줄로 자연스럽게 — 구분자 '|'는 소스에만 두고 화면에서는 줄바꿈으로 대신 */
+  .bio .ln{display:block}
+  .bio .bar{display:none}
+
+  .chips{
+    display:flex;
+    gap:8px;
+    margin-top:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    height:36px;
+    padding:0 13px 0 10px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--line-strong);
+    color:var(--ink);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    box-shadow:0 1px 2px rgba(18,20,32,.05);
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .chip svg{width:16px;height:16px;flex:none}
+  .chip.yt svg{fill:#ff0033}
+  .chip.ig svg{fill:#d6249f}
+  .chip.th svg{fill:var(--ink)}
+  .chip:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--accent)}
+  .chip:active{transform:translateY(0) scale(.98)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ── 링크 카드 ── */
+  .links{
+    width:100%;
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:1fr;
+    grid-auto-rows:1fr;
+    gap:11px;
+  }
+  .nw{white-space:nowrap}
+  .card{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    min-height:82px;
+    padding:14px 14px 14px 15px;
+    border-radius:18px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    color:var(--ink);
+    text-decoration:none;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
+  .card:active{transform:translateY(0) scale(.99)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .ico{
+    width:50px;height:50px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+    flex:none;
+    line-height:1;
+  }
+  .c1 .ico{background:var(--c1-bg)}
+  .c2 .ico{background:var(--c2-bg)}
+  .c3 .ico{background:var(--c3-bg)}
+  .c4 .ico{background:var(--c4-bg)}
+  .c1 .ico{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c1) 22%, transparent)}
+  .c2 .ico{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c2) 22%, transparent)}
+  .c3 .ico{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c3) 22%, transparent)}
+  .c4 .ico{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c4) 22%, transparent)}
+
+  .txt{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    min-width:0;
+    flex:1 1 auto;
+  }
+  .txt strong{
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:-.2px;
+    line-height:1.3;
+    word-break:keep-all;
+  }
+  .txt small{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.4;
+    word-break:keep-all;
+  }
+  .side{
+    flex:none;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:5px;
+  }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    height:22px;
+    padding:0 8px;
+    border-radius:999px;
+    background:var(--surface-2);
+    color:var(--faint);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.1px;
+    white-space:nowrap;
+    border:1px solid var(--line);
+  }
+  .tag.go{
+    background:var(--c2-bg);
+    color:color-mix(in srgb, var(--c2) 78%, #000);
+    border-color:color-mix(in srgb, var(--c2) 26%, transparent);
+  }
+  .arrow{
+    width:16px;height:16px;
+    color:var(--faint);
+  }
+  .c1 .arrow{color:var(--c1)} .c2 .arrow{color:var(--c2)} .c3 .arrow{color:var(--c3)} .c4 .arrow{color:var(--c4)}
+
+  footer{
+    margin-top:20px;
+    padding:0 4px;
+    text-align:center;
+    font-size:11.5px;
+    line-height:1.55;
+    color:var(--faint);
+    word-break:keep-all;
+  }
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(22px + env(safe-area-inset-bottom, 0px));
+    transform:translate(-50%, 16px);
+    max-width:calc(100vw - 40px);
+    padding:11px 16px;
+    border-radius:999px;
+    background:var(--toast-bg);
+    color:var(--toast-ink);
+    font-size:13px;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    z-index:10;
+    white-space:nowrap;
+  }
+  .toast.on{opacity:1;transform:translate(-50%, 0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+
+  /* PC에서는 살짝 더 여유 있게 */
+  @media (min-width:560px){
+    .wrap{padding-top:48px}
+    h1{font-size:26px}
+  }
+  /* 360px대 좁은 폰: 채널 칩 3개가 한 줄에 들어가도록 살짝 압축 */
+  @media (max-width:374px){
+    .wrap{padding-left:16px;padding-right:16px}
+    .chips{gap:6px}
+    .chip{height:34px;padding:0 10px 0 8px;gap:5px;font-size:12.5px}
+    .chip svg{width:15px;height:15px}
+  }
+  /* 아주 작은 화면(높이)에서 한눈에 들어오도록 압축 */
+  @media (max-height:700px){
+    .wrap{padding-top:16px}
+    .avatar{width:76px;height:76px}
+    .avatar-in span{font-size:25px}
+    h1{margin-top:10px;font-size:21px}
+    .bio{font-size:13px;margin-top:6px}
+    .chips{margin-top:10px}
+    .links{margin-top:14px;gap:9px}
+    .card{min-height:72px;padding:11px 12px 11px 13px}
+    .ico{width:44px;height:44px;font-size:21px;border-radius:12px}
+    .txt strong{font-size:15px}
+    .txt small{font-size:12px}
+    footer{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="profile">
+      <div class="avatar" aria-hidden="true">
+        <div class="avatar-in">
+          <span>SG</span>
+        </div>
+        <i class="spark" aria-hidden="true">✦</i>
+      </div>
+      <h1>@supergreat_ai</h1>
+      <p class="bio"><span class="ln">AI로 만드는 짧은 영상·자동화 실험실</span><span class="bar"> | </span><span class="ln">제작 방법까지 그대로 공개합니다</span></p>
+
+      <nav class="chips" aria-label="채널">
+        <a class="chip yt" href="https://www.youtube.com/@supergreat_ai" target="_blank" rel="noopener noreferrer" aria-label="YouTube @supergreat_ai">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </a>
+        <a class="chip ig" href="https://www.instagram.com/supergreat_ai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @supergreat_ai">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          Instagram
+        </a>
+        <a class="chip th" href="https://www.threads.com/@supergreat_ai" target="_blank" rel="noopener noreferrer" aria-label="Threads @supergreat_ai">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg>
+          Threads
+        </a>
+      </nav>
+    </header>
+
+    <main class="links" aria-label="링크 모음">
+
+      <a class="card c1 soon" href="#" data-soon aria-label="내가 쓰는 AI 도구 모음 (연결 예정)">
+        <span class="ico" aria-hidden="true">🎬</span>
+        <span class="txt">
+          <strong>내가 쓰는 AI 도구 모음</strong>
+          <small>영상·이미지·자동화 제작 툴 정리 <span class="nw">(준비 중 · 제휴 안내 포함 예정)</span></small>
+        </span>
+        <span class="side">
+          <span class="tag">연결 예정</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
+      <a class="card c2" href="/recipes" aria-label="인기 쇼츠 프롬프트·레시피 열기">
+        <span class="ico" aria-hidden="true">📋</span>
+        <span class="txt">
+          <strong>인기 쇼츠 프롬프트·레시피</strong>
+          <small>따라 만들 수 있는 <span class="nw">제작 가이드 &amp; 템플릿 모음</span></small>
+        </span>
+        <span class="side">
+          <span class="tag go">보기</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
+      <a class="card c3 soon" href="#" data-soon aria-label="달그락 작업실 이모티콘 보기 (연결 예정)">
+        <span class="ico" aria-hidden="true">🎨</span>
+        <span class="txt">
+          <strong>달그락 작업실 이모티콘 보기</strong>
+          <small>LINE 이모티콘 4세트 <span class="nw">심사 중 · 출시 시 바로 연결</span></small>
+        </span>
+        <span class="side">
+          <span class="tag">연결 예정</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
+      <a class="card c4 soon" href="#" data-soon aria-label="AI 마케팅 · 교육 · 협업 문의 (연결 예정)">
+        <span class="ico" aria-hidden="true">📩</span>
+        <span class="txt">
+          <strong>AI 마케팅 · 교육 · 협업 문의</strong>
+          <small>1:1 AI 실전 세팅·소상공인 교육 / <span class="nw">숏폼·제휴 문의</span></small>
+        </span>
+        <span class="side">
+          <span class="tag">연결 예정</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
+    </main>
+
+    <footer>
+      © 2026 @supergreat_ai · 본 페이지의 일부 링크는 추후 제휴 수수료가 <span class="nw">포함될 수 있습니다.</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      var toast = document.getElementById('toast');
+      var timer = null;
+      function show(msg){
+        toast.textContent = msg;
+        toast.classList.add('on');
+        clearTimeout(timer);
+        timer = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+      }
+      document.querySelectorAll('a[data-soon]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          show('🔗 아직 연결 전인 링크예요 · 곧 연결됩니다');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

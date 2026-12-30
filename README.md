@@ -1,0 +1,113 @@
+# @supergreat_ai 링크 허브 (`supergreat-ai-hub`)
+
+`https://supergreat-ai.pages.dev/` 의 소스 저장소입니다. **GitHub에 푸시하면 Cloudflare Pages가 자동으로 배포**합니다.
+
+## 파일 구조
+
+```
+supergreat-ai-hub/
+├── index.html          # 메인 링크 허브 (v3 디자인 그대로)
+├── recipes.html        # /recipes 페이지 — data/recipes.json을 읽어 아코디언 자동 렌더
+├── data/
+│   ├── recipes.json    # 공개 레시피 목록 (현재 3선)
+│   └── tools.json      # AI 도구 모음 데이터 (지금은 items: [] · 카드 1은 '연결 예정')
+└── README.md
+```
+
+| 주소 | 서빙 파일 |
+|---|---|
+| `/` | `index.html` |
+| `/recipes` | `recipes.html` (Cloudflare Pages가 `recipes.html`을 `/recipes`로 서빙) |
+| `/data/recipes.json` | `data/recipes.json` (JSON, `Content-Type: application/json`) |
+| `/data/tools.json` | `data/tools.json` |
+
+## 새 레시피 1건 추가하는 방법 (3단계)
+
+1. `data/recipes.json`의 `"recipes": [ ... ]` 배열 안에 객체 1개를 추가합니다.
+2. `git add -A && git commit -m "recipe: 새 레시피 추가" && git push`
+3. Cloudflare Pages가 푸시를 감지해 **약 10초 뒤 자동 배포**합니다. (빌드 명령 없음 · 출력 디렉터리 `/`)
+
+`recipes.html`은 수정할 필요 없습니다. JSON만 바꾸면 아코디언 카드·복사 버튼·개수 배지(`공개 레시피 N선`)가 자동으로 갱신됩니다.
+
+### 추가할 객체 예시 (복사해서 값만 바꾸기)
+
+```json
+{
+  "id": "my-new-recipe",
+  "emoji": "🎞️",
+  "open": false,
+  "tag": "AI 영상 · 30초 · 9:16",
+  "title": "새 레시피 제목",
+  "summary": "한 줄 요약 (목록에 보이는 작은 글씨)",
+  "whyTitle": "왜 이렇게 만들까?",
+  "why": "핵심 이유 설명. **굵게**와 `코드`만 쓸 수 있습니다.",
+  "stepsTitle": "5단계 제작 순서",
+  "steps": [
+    { "label": "1단계 이름", "text": "설명 (`#1f1f1f` 같은 코드 포함 가능)" },
+    "라벨 없는 단계는 문자열 하나로 적어도 됩니다"
+  ],
+  "checksTitle": "배포 체크",
+  "checks": [
+    "체크 항목 1",
+    "체크 항목 2"
+  ],
+  "prompt": {
+    "label": "핵심 제약 문구 (복사용)",
+    "text": "복사 버튼으로 복사될 원문 텍스트",
+    "copyLabel": "핵심 제약 문구 복사",
+    "copyToast": "핵심 제약 문구를 복사했어요!"
+  }
+}
+```
+
+### 필드 설명 (`recipes` 배열의 각 객체)
+
+| 필드 | 필수 | 설명 |
+|---|---|---|
+| `id` | 권장 | 영문·숫자·하이픈 고유값 (복사 버튼 대상 id에 사용) |
+| `emoji` | 권장 | 카드 왼쪽 아이콘 (없으면 📋) |
+| `open` | 선택 | `true`면 처음부터 펼쳐진 상태 (보통 첫 카드만 `true`) |
+| `tag` | 권장 | 제목 위 작은 태그 (예: `AI 영상 · 22초 · 9:16`) |
+| `title` | **필수** | 카드 제목 |
+| `summary` | 선택 | 제목 아래 한 줄 요약 |
+| `whyTitle` / `why` | 선택 | 상단 강조 박스 — 제목 / 본문 |
+| `stepsTitle` / `steps` | 선택 | 단계 목록 — 제목 / 배열(객체 `{label, text}` 또는 문자열) |
+| `checksTitle` / `checks` | 선택 | 체크 목록 — 제목(없어도 됨) / 문자열 배열 |
+| `prompt` | 선택 | 복사 박스 — `label`(제목) · `text`(복사될 원문) · `copyLabel`(버튼 문구) · `copyToast`(복사 후 토스트) |
+
+문법 규칙
+- `why`·`steps[].text`·`checks[]` 안에서 `**굵게**`, `` `코드` `` 두 가지만 지원합니다. 그 외 HTML 태그는 글자 그대로 표시됩니다(자동 이스케이프).
+- JSON 문법 주의: 문자열 안 큰따옴표 `"`는 `\"`로, 줄바꿈은 `\n`으로. 마지막 항목 뒤 쉼표(`,`) 금지.
+- 카드 색(아이콘 배경)은 배열 순서대로 보라 → 청록 → 분홍 순환입니다.
+
+### 로딩 실패 시
+`data/recipes.json`을 못 읽거나 JSON이 깨져 있으면 페이지에는 **"레시피를 불러오지 못했어요. 잠시 후 다시 새로고침해 주세요."** 안내가 표시됩니다. (흰 화면·빈 페이지로 깨지지 않음)
+
+## AI 도구 데이터 (`data/tools.json`)
+
+지금은 `"items": []` 인 준비 중 상태이며, `index.html`의 카드 1(`내가 쓰는 AI 도구 모음`)은 **`연결 예정`** 그대로입니다. 도구 목록이 확정되면 `items`에 추가하고 카드 1을 연결합니다.
+
+## 메인 허브 카드 링크 교체 방법 (`index.html`)
+
+`<a class="card cX soon" href="#" data-soon ...>` 에서
+1. `soon` 클래스·`data-soon` 속성 제거
+2. `href`에 실제 URL (외부면 `target="_blank" rel="noopener noreferrer"`)
+3. `<span class="tag">연결 예정</span>` → `<span class="tag go">보기</span>`
+4. 내부 페이지는 HTML 파일을 루트에 추가하고 `href="/파일명"`으로 연결
+
+## 로컬 미리보기
+
+```bash
+cd supergreat-ai-hub
+python3 -m http.server 8765
+# http://127.0.0.1:8765/  ·  http://127.0.0.1:8765/recipes
+```
+
+`recipes.html`은 `fetch('data/recipes.json')`을 쓰므로 `file://`로 열면 JSON을 못 읽습니다. 반드시 HTTP 서버로 확인하세요.
+
+## 자동 배포 (Cloudflare Pages)
+
+- 프로젝트: Cloudflare Pages **`supergreat-ai`** → 프로덕션 도메인 `https://supergreat-ai.pages.dev`
+- Git 연결: 저장소 `greenmarutech/supergreat-ai-hub` · 프로덕션 브랜치 `main`
+- 빌드 명령: 없음(빈칸) · 빌드 출력 디렉터리: `/`
+- `main`에 푸시 → 자동 배포(수십 초) → 프로덕션 도메인 반영. PR/다른 브랜치 푸시는 프리뷰 배포 URL로 미리보기.

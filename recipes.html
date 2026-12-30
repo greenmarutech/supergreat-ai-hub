@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>쇼츠 프롬프트 · 제작 레시피 | @supergreat_ai</title>
+<meta name="description" content="실제 제작에서 실패를 거쳐 검증한 AI 쇼츠·링크 허브 공개 제작 레시피 3선">
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --ink:#141824;
+    --sub:#5c6478;
+    --line:rgba(20,24,36,.08);
+    --accent:#5b4bff;
+    --shadow:0 10px 30px rgba(28,36,64,.07);
+    --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    min-height:100svh;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(640px 420px at 18% 0%,rgba(139,122,255,.22),transparent 65%),
+      radial-gradient(560px 380px at 88% 6%,rgba(86,214,218,.20),transparent 62%),
+      var(--bg);
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  .wrap{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:20px 18px 40px;
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 13px;border-radius:999px;
+    background:rgba(255,255,255,.92);
+    border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;
+    font-size:13px;font-weight:700;
+    box-shadow:0 4px 14px rgba(20,24,36,.05);
+  }
+  .badge{
+    font-size:11.5px;font-weight:700;color:var(--accent);
+    background:rgba(91,75,255,.10);
+    padding:5px 10px;border-radius:999px;
+  }
+  header{text-align:center;margin-bottom:22px}
+  .kicker{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .lead{font-size:13.5px;color:var(--sub);line-height:1.55}
+
+  .list{display:flex;flex-direction:column;gap:14px}
+  details.recipe{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  details.recipe summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:16px 16px;
+    user-select:none;
+  }
+  details.recipe summary::-webkit-details-marker{display:none}
+  .ico{
+    width:46px;height:46px;border-radius:14px;flex:0 0 46px;
+    display:grid;place-items:center;font-size:22px;
+  }
+  .i1{background:#f1edff}
+  .i2{background:#e7f6f7}
+  .i3{background:#fff1f3}
+  .meta{flex:1;min-width:0}
+  .meta .tag{
+    display:inline-block;font-size:11px;font-weight:700;
+    color:var(--sub);background:#f2f4f9;
+    padding:2px 8px;border-radius:999px;margin-bottom:4px;
+  }
+  .meta strong{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+  .meta small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.4}
+  .chev{
+    width:24px;height:24px;display:grid;place-items:center;flex:0 0 24px;
+    color:#8e96aa;font-size:14px;font-weight:800;
+    transition:transform .2s ease;
+  }
+  details[open] .chev{transform:rotate(90deg);color:var(--accent)}
+
+  .body{
+    padding:0 16px 18px;
+    border-top:1px solid var(--line);
+    font-size:13.5px;
+    color:#2b3142;
+  }
+  .why{
+    margin-top:14px;
+    padding:11px 13px;
+    border-radius:13px;
+    background:#f7f8fc;
+    border:1px solid rgba(91,75,255,.12);
+    font-size:12.8px;line-height:1.55;
+  }
+  .why b{color:var(--accent)}
+  h3{
+    font-size:13px;font-weight:800;color:var(--ink);
+    margin:14px 0 6px;letter-spacing:-.01em;
+  }
+  ol.steps,ul.checks{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:#394054}
+  .promptbox{
+    margin-top:10px;
+    padding:11px 13px;
+    border-radius:12px;
+    background:#171a26;
+    color:#eef1f8;
+    font-size:12px;
+    line-height:1.55;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    word-break:break-word;
+  }
+  .copybtn{
+    margin-top:8px;
+    width:100%;
+    padding:10px 12px;
+    border:0;border-radius:12px;
+    background:rgba(91,75,255,.10);
+    color:var(--accent);
+    font-size:13px;font-weight:700;
+    cursor:pointer;
+  }
+  .copybtn:active{opacity:.75}
+  .note{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;color:#788096;line-height:1.6;
+  }
+  .cta{
+    margin-top:18px;
+    display:block;text-align:center;
+    padding:13px 16px;border-radius:16px;
+    background:linear-gradient(135deg,#5b4bff,#6b7bff);
+    color:#fff;text-decoration:none;
+    font-size:14px;font-weight:800;
+    box-shadow:0 8px 20px rgba(91,75,255,.26);
+  }
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
+    background:#181c28;color:#fff;padding:10px 16px;border-radius:999px;
+    font-size:13px;font-weight:700;opacity:0;pointer-events:none;
+    transition:all .2s ease;box-shadow:0 10px 24px rgba(0,0,0,.22);
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .state{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+    padding:22px 16px;
+    text-align:center;
+    font-size:13.5px;
+    color:var(--sub);
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="/">← @supergreat_ai</a>
+      <span class="badge" id="recipeBadge">공개 레시피 3선</span>
+    </div>
+
+    <header>
+      <div class="kicker">SHORTS &amp; WEB LAB</div>
+      <h1>인기 쇼츠 프롬프트 · 레시피</h1>
+      <p class="lead">실제 제작에서 실패를 거쳐 검증한 방법만<br>그대로 따라 할 수 있게 1장씩 정리했어요.</p>
+    </header>
+
+    <!-- 레시피 목록: data/recipes.json을 읽어 자동 렌더 (아래 스크립트) -->
+    <section class="list" id="recipeList" aria-live="polite">
+      <div class="state">레시피를 불러오는 중…</div>
+    </section>
+
+    <noscript>
+      <a class="cta" href="/data/recipes.json">레시피 데이터(JSON) 바로 보기</a>
+    </noscript>
+
+    <a class="cta" href="/">← @supergreat_ai 링크 허브로 돌아가기</a>
+
+    <p class="note">
+      © 2026 @supergreat_ai · 실제 제작에서 검증한 공개 레시피입니다.<br>
+      AI 생성 콘텐츠는 각 플랫폼의 AI 라벨 기준을 준수합니다.
+    </p>
+  </main>
+
+  <div class="toast" id="toast">복사했어요!</div>
+
+  <script>
+    (function () {
+      var listEl = document.getElementById('recipeList');
+      var badgeEl = document.getElementById('recipeBadge');
+      var toast = document.getElementById('toast');
+      var timer = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      // JSON에서는 **굵게** · `코드` 두 가지만 허용 (HTML 이스케이프 후 변환)
+      function rich(s) {
+        return esc(s)
+          .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>');
+      }
+      function showState(msg) {
+        listEl.innerHTML = '<div class="state">' + msg + '</div>';
+      }
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('on');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+      }
+
+      function recipeHtml(r, i) {
+        var id = esc(r.id || ('recipe-' + (i + 1)));
+        var tone = 'i' + ((i % 3) + 1);
+        var p = [];
+        p.push('<details class="recipe"' + (r.open ? ' open' : '') + '>');
+        p.push('<summary>');
+        p.push('<span class="ico ' + tone + '" aria-hidden="true">' + esc(r.emoji || '📋') + '</span>');
+        p.push('<span class="meta">');
+        if (r.tag) p.push('<span class="tag">' + esc(r.tag) + '</span>');
+        p.push('<strong>' + esc(r.title) + '</strong>');
+        if (r.summary) p.push('<small>' + esc(r.summary) + '</small>');
+        p.push('</span>');
+        p.push('<span class="chev">›</span>');
+        p.push('</summary>');
+        p.push('<div class="body">');
+        if (r.why) {
+          p.push('<div class="why">' + (r.whyTitle ? '<b>' + esc(r.whyTitle) + '</b><br>' : '') + rich(r.why) + '</div>');
+        }
+        if (r.stepsTitle) p.push('<h3>' + esc(r.stepsTitle) + '</h3>');
+        if (Array.isArray(r.steps) && r.steps.length) {
+          p.push('<ol class="steps">');
+          r.steps.forEach(function (s) {
+            if (typeof s === 'string') { p.push('<li>' + rich(s) + '</li>'); return; }
+            p.push('<li>' + (s.label ? '<b>' + esc(s.label) + '</b> — ' : '') + rich(s.text || '') + '</li>');
+          });
+          p.push('</ol>');
+        }
+        if (r.checksTitle) p.push('<h3>' + esc(r.checksTitle) + '</h3>');
+        if (Array.isArray(r.checks) && r.checks.length) {
+          p.push('<ul class="checks">');
+          r.checks.forEach(function (c) { p.push('<li>' + rich(c) + '</li>'); });
+          p.push('</ul>');
+        }
+        if (r.prompt && r.prompt.text) {
+          var pid = 'prompt-' + id;
+          if (r.prompt.label) p.push('<h3>' + esc(r.prompt.label) + '</h3>');
+          p.push('<div class="promptbox" id="' + pid + '">' + esc(r.prompt.text) + '</div>');
+          p.push('<button class="copybtn" type="button" data-copy="' + pid + '" data-toast="' +
+                 esc(r.prompt.copyToast || '복사했어요!') + '">' + esc(r.prompt.copyLabel || '복사') + '</button>');
+        }
+        p.push('</div></details>');
+        return p.join('');
+      }
+
+      function render(data) {
+        var recipes = data && Array.isArray(data.recipes) ? data.recipes : null;
+        if (!recipes || !recipes.length) {
+          showState('아직 공개된 레시피가 없어요.<br>곧 새 레시피를 올릴게요.');
+          return;
+        }
+        listEl.innerHTML = recipes.filter(function (r) { return r && r.title; }).map(recipeHtml).join('');
+        if (badgeEl) badgeEl.textContent = '공개 레시피 ' + recipes.length + '선';
+      }
+
+      listEl.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+        if (!btn) return;
+        var box = document.getElementById(btn.getAttribute('data-copy'));
+        if (!box) return;
+        var text = box.innerText;
+        var done = function () { showToast(btn.getAttribute('data-toast') || '복사했어요!'); };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); done(); });
+        } else {
+          fallback();
+          done();
+        }
+      });
+
+      fetch('data/recipes.json', { cache: 'no-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(render)
+        .catch(function (err) {
+          if (window.console) console.warn('recipes.json load failed:', err);
+          showState('레시피를 불러오지 못했어요.<br>잠시 후 다시 새로고침해 주세요.');
+        });
+    })();
+  </script>
+</body>
+</html>
