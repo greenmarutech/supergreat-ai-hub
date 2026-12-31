@@ -6,7 +6,8 @@
 
 ```
 supergreat-ai-hub/
-├── index.html          # 메인 링크 허브 (v3 디자인 그대로 · 카드 1→/tools, 카드 2→/recipes)
+├── index.html          # 메인 링크 허브 v4 (5장 카드 · 1→/ai-org, 3→/recipes, 4→/tools, 2·5·하단 CTA는 준비 중 토스트)
+├── ai-org.html         # /ai-org 페이지 — 무료 AI 조직 구성 키트 (출시 알림 신청 버튼·코칭 카드는 준비 중 토스트)
 ├── recipes.html        # /recipes 페이지 — data/recipes.json을 읽어 아코디언 자동 렌더
 ├── tools.html          # /tools 페이지 — data/tools.json(schema 2)을 읽어 도구 카드 자동 렌더
 ├── data/
@@ -17,7 +18,8 @@ supergreat-ai-hub/
 
 | 주소 | 서빙 파일 |
 |---|---|
-| `/` | `index.html` |
+| `/` | `index.html` (허브 v4 · 카드 1 "무료 AI 조직 구성 키트" → `/ai-org`) |
+| `/ai-org` | `ai-org.html` (Cloudflare Pages가 `ai-org.html`을 `/ai-org`로 서빙 · 출시 준비 중 안내 페이지) |
 | `/recipes` | `recipes.html` (Cloudflare Pages가 `recipes.html`을 `/recipes`로 서빙) |
 | `/tools` | `tools.html` (Cloudflare Pages가 `tools.html`을 `/tools`로 서빙) |
 | `/data/recipes.json` | `data/recipes.json` (JSON, `Content-Type: application/json`) |

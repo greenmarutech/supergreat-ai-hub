@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>공짜 AI로 이것까지 된다고? 나 혼자 직원 6명 굴리는 법 | @supergreat_ai</title>
+<meta name="description" content="월급 0원! 무료 AI 비서로 1인 수익 사업 시작하기 — 무료 AI 조직 구성 키트">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공짜 AI로 이것까지 된다고? 나 혼자 직원 6명 굴리는 법 | @supergreat_ai">
+<meta property="og:description" content="월급 0원! 무료 AI 비서로 1인 수익 사업 시작하기 — 무료 AI 조직 구성 키트">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0b11">
+<!-- /ai-org · 허브 v4 카드 1에서 연결. 출시 준비 중 페이지: 알림 신청 버튼·코칭 카드는 안내 토스트만 표시(외부 전송 없음). -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5efc'/%3E%3Cstop offset='1' stop-color='%2322c7e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f5fa;
+    --ink:#121420;
+    --muted:#5c6376;
+    --faint:#858ca0;
+    --surface:#ffffff;
+    --surface-2:#f1f3f9;
+    --line:rgba(18,20,32,.08);
+    --line-strong:rgba(18,20,32,.14);
+    --shadow:0 1px 2px rgba(18,20,32,.04), 0 8px 24px rgba(18,20,32,.06);
+    --accent:#6a5bf0;
+    --accent-2:#12b5d3;
+    --glow-1:rgba(122,104,255,.20);
+    --glow-2:rgba(34,199,230,.18);
+    --grad:linear-gradient(135deg,#6d5efc 0%,#8b5cf6 45%,#22c7e6 100%);
+    --c1:#6a5bf0; --c1-bg:rgba(106,91,240,.10);
+    --c2:#0f9fc4; --c2-bg:rgba(15,159,196,.10);
+    --c3:#e0559a; --c3-bg:rgba(224,85,154,.10);
+    --c4:#12a574; --c4-bg:rgba(18,165,116,.10);
+    --toast-bg:#121420; --toast-ink:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0b11;
+      --ink:#f2f4fb;
+      --muted:#a1a8bc;
+      --faint:#7c8398;
+      --surface:#151726;
+      --surface-2:#1c1f31;
+      --line:rgba(255,255,255,.08);
+      --line-strong:rgba(255,255,255,.16);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+      --accent:#8f83ff;
+      --accent-2:#3ad4ee;
+      --glow-1:rgba(122,104,255,.22);
+      --glow-2:rgba(34,199,230,.14);
+      --c1:#a49bff; --c1-bg:rgba(124,108,255,.16);
+      --c2:#3ccbe8; --c2-bg:rgba(34,199,230,.14);
+      --c3:#ff7eb6; --c3-bg:rgba(224,85,154,.16);
+      --c4:#3ed19f; --c4-bg:rgba(18,165,116,.16);
+      --toast-bg:#f2f4fb; --toast-ink:#121420;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+      radial-gradient(70vw 40vh at 50% -4%, var(--glow-1), transparent 70%),
+      radial-gradient(50vw 32vh at 92% 6%, var(--glow-2), transparent 72%),
+      var(--bg);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+  }
+  .wrap{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:16px 18px 36px;
+  }
+
+  /* ── 상단 바 ── */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .back{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    height:36px;
+    padding:0 13px;
+    border-radius:999px;
+    background:color-mix(in srgb, var(--surface) 92%, transparent);
+    border:1px solid var(--line);
+    color:var(--ink);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 4px 14px rgba(20,24,36,.05);
+    white-space:nowrap;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .back:hover{border-color:var(--accent);transform:translateX(-1px)}
+  .back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    height:26px;
+    padding:0 10px;
+    border-radius:999px;
+    border:1px dashed var(--line-strong);
+    color:var(--faint);
+    font-size:10.5px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* ── 히어로 ── */
+  .hero{text-align:center;padding:6px 2px 2px}
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    height:30px;
+    padding:0 12px;
+    border-radius:999px;
+    background:var(--c1-bg);
+    border:1px solid color-mix(in srgb, var(--c1) 28%, transparent);
+    color:color-mix(in srgb, var(--c1) 84%, #000);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.1px;
+  }
+  @media (prefers-color-scheme: dark){ .hero-badge{color:#d2ccff} }
+  .hero h1{
+    margin:13px 0 0;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-.035em;
+    line-height:1.32;
+    text-wrap:balance;
+  }
+  .hero-sub{
+    margin:10px auto 0;
+    max-width:340px;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:-.015em;
+    line-height:1.5;
+    color:var(--accent);
+    text-wrap:balance;
+  }
+  .hero-chips{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:14px;
+  }
+  .hero-chip{
+    display:inline-flex;
+    align-items:center;
+    height:27px;
+    padding:0 11px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--line-strong);
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--muted);
+    box-shadow:0 1px 2px rgba(18,20,32,.04);
+    white-space:nowrap;
+  }
+
+  /* ── 공통 패널/섹션 헤드 ── */
+  .panel{
+    margin-top:16px;
+    padding:16px 15px 15px;
+    border-radius:20px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .sechead{margin-bottom:12px}
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    height:22px;
+    padding:0 9px;
+    border-radius:999px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:.2px;
+  }
+  .sechead h2{
+    margin:7px 0 0;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:-.025em;
+    line-height:1.35;
+    text-wrap:balance;
+  }
+  .sechead .h2-sub{
+    display:block;
+    margin-top:3px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--faint);
+    letter-spacing:0;
+  }
+
+  /* ── 섹션 1: 운영 구조도 SVG ── */
+  .diagram{
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--surface)), var(--surface));
+    padding:10px 5px 8px;
+  }
+  svg.org{display:block;width:100%;height:auto}
+  .org text{font-family:inherit}
+  .org .t-white{fill:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .org .t-white-s{fill:rgba(255,255,255,.94);font-size:11.5px;font-weight:600}
+  .org .t-main{fill:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .org .t-sub{fill:var(--muted);font-size:11.5px;font-weight:600}
+  .org .t-chip{fill:var(--ink);font-size:13px;font-weight:700}
+  .org .t-cap{fill:#5345d2;font-size:11.5px;font-weight:800}
+  @media (prefers-color-scheme: dark){ .org .t-cap{fill:#c3bcff} }
+  .org .t-stage{fill:var(--ink);font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .org .box{fill:var(--surface);stroke:color-mix(in srgb, var(--accent) 46%, transparent);stroke-width:1.4}
+  .org .box-eval{fill:rgba(15,159,196,.11);stroke:rgba(15,159,196,.48);stroke-width:1.5}
+  .org .box-loop{fill:rgba(14,165,122,.12);stroke:rgba(14,165,122,.58);stroke-width:1.5}
+  .org .loop{fill:none;stroke:#0b8a66;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .org .loop-head{fill:#0b8a66}
+  .org .t-loop{fill:#0a6b50;font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+  .org .pool{fill:color-mix(in srgb, var(--accent) 4%, var(--surface));stroke:color-mix(in srgb, var(--accent) 30%, transparent);stroke-width:1.3;stroke-dasharray:5 4}
+  .org .arrow{fill:none;stroke:#7a6cff;stroke-width:1.8;stroke-linecap:round}
+  .org .chip{stroke-width:1.1}
+  .org .chip.c1{fill:rgba(106,91,240,.10);stroke:rgba(106,91,240,.28)}
+  .org .chip.c2{fill:rgba(15,159,196,.10);stroke:rgba(15,159,196,.28)}
+  .org .chip.c3{fill:rgba(224,85,154,.10);stroke:rgba(224,85,154,.28)}
+  .org .chip.c4{fill:rgba(18,165,116,.10);stroke:rgba(18,165,116,.28)}
+  @media (prefers-color-scheme: dark){
+    .org .loop{stroke:#34d399}
+    .org .loop-head{fill:#34d399}
+    .org .t-loop{fill:#6ee7b7}
+  }
+  .diagram-note{
+    margin:9px 2px 0;
+    font-size:11.5px;
+    font-weight:600;
+    line-height:1.5;
+    color:var(--ink);
+    text-align:center;
+    text-wrap:balance;
+  }
+
+  /* ── 섹션 2: 무료 공개 vs 키트 구성 ── */
+  .scope{display:flex;flex-direction:column;gap:10px}
+  .scope-card{
+    border-radius:16px;
+    padding:12px 12px 11px;
+    border:1px solid var(--line);
+    background:var(--surface-2);
+  }
+  .scope-card.free{
+    background:color-mix(in srgb, var(--c2) 6%, var(--surface));
+    border-color:color-mix(in srgb, var(--c2) 22%, transparent);
+  }
+  .scope-card.kit{
+    background:color-mix(in srgb, var(--c1) 6%, var(--surface));
+    border-color:color-mix(in srgb, var(--c1) 24%, transparent);
+  }
+  .scope-head{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:8px;
+  }
+  .scope-ico{
+    width:30px;height:30px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    font-size:15px;
+    line-height:1;
+    flex:none;
+  }
+  .scope-head strong{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    line-height:1.3;
+  }
+  .scope-tag{
+    flex:none;
+    height:20px;
+    display:inline-flex;align-items:center;
+    padding:0 8px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.3px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .scope-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .scope-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:13px;
+    font-weight:600;
+    line-height:1.45;
+    color:var(--ink);
+  }
+  .mk{
+    flex:none;
+    width:19px;height:19px;
+    margin-top:1px;
+    border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;
+    font-weight:800;
+    line-height:1;
+  }
+  .mk.ok{background:var(--c2-bg);color:color-mix(in srgb, var(--c2) 82%, #000)}
+  .mk.num{background:var(--c1-bg);color:color-mix(in srgb, var(--c1) 84%, #000);font-size:11px}
+  @media (prefers-color-scheme: dark){
+    .mk.ok{color:#9be7f7}
+    .mk.num{color:#d2ccff}
+  }
+  .trust-note{
+    margin:10px 2px 0;
+    font-size:11px;
+    line-height:1.5;
+    color:var(--faint);
+  }
+
+  /* ── 섹션 3: 출시 알림 신청 (구글 폼 3문항 안내) ── */
+  .form-card{
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--surface)), var(--surface));
+    padding:13px 13px 13px;
+  }
+  .form-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:11px;
+  }
+  .form-logo{
+    width:28px;height:28px;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--c1-bg);
+    font-size:14px;
+    line-height:1;
+    flex:none;
+  }
+  .form-head strong{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:13.5px;
+    font-weight:800;
+    letter-spacing:-.015em;
+    line-height:1.3;
+  }
+  .form-head .tag{
+    flex:none;
+    display:inline-flex;align-items:center;
+    height:21px;
+    padding:0 8px;
+    border-radius:999px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--faint);
+    font-size:10px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .qlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+  .q-label{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+  .q-num{
+    width:19px;height:19px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--c1-bg);
+    color:color-mix(in srgb, var(--c1) 84%, #000);
+    font-size:10.5px;
+    font-weight:800;
+    flex:none;
+  }
+  @media (prefers-color-scheme: dark){ .q-num{color:#d2ccff} }
+  .q-name{font-size:13.5px;font-weight:700;letter-spacing:-.015em;line-height:1.35}
+  .q-req{
+    flex:none;
+    display:inline-flex;align-items:center;
+    height:19px;
+    padding:0 7px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
+  }
+  .q-req.must{background:var(--c3-bg);color:color-mix(in srgb, var(--c3) 78%, #000)}
+  .q-req.opt{background:var(--surface-2);color:var(--faint);border:1px solid var(--line)}
+  @media (prefers-color-scheme: dark){ .q-req.must{color:#ffb3d3} }
+  .q-input{
+    margin-left:26px;
+    min-height:38px;
+    display:flex;
+    align-items:center;
+    padding:0 11px;
+    border-radius:11px;
+    background:var(--surface);
+    border:1px solid var(--line-strong);
+    color:color-mix(in srgb, var(--faint) 72%, var(--ink));
+    font-size:12px;
+    line-height:1.4;
+  }
+  .cta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    width:100%;
+    min-height:50px;
+    margin-top:14px;
+    padding:0 14px;
+    border:0;
+    border-radius:15px;
+    background:var(--grad);
+    color:#fff;
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:800;
+    letter-spacing:-.015em;
+    line-height:1.3;
+    box-shadow:0 10px 24px rgba(106,91,240,.28);
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .cta:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(106,91,240,.34)}
+  .cta:active{transform:translateY(0) scale(.99)}
+  .cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tiny-note{
+    margin:8px 2px 0;
+    text-align:center;
+    font-size:10.5px;
+    line-height:1.5;
+    color:var(--faint);
+  }
+  /* ── 하단 1:1 원격 세팅 코칭 다크 강조 배너 (허브 CTA와 통일) ── */
+  .coach-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    width:100%;
+    margin-top:16px;
+    padding:17px 18px 16px;
+    border-radius:22px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,208,238,.30), transparent 55%),
+      radial-gradient(110% 100% at 0% 100%, rgba(255,120,210,.20), transparent 60%),
+      linear-gradient(140deg, #1c1250 0%, #33209c 50%, #171a5e 100%);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 2px 4px rgba(18,20,32,.10), 0 18px 40px rgba(48,32,140,.36);
+    color:#fff;
+    text-decoration:none;
+    overflow:hidden;
+    isolation:isolate;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .coach-card > *{position:relative;z-index:1}
+  .coach-card::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:inherit;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+    pointer-events:none;
+    z-index:0;
+  }
+  .coach-card::after{
+    content:"";
+    position:absolute;
+    right:-46px; top:-66px;
+    width:190px; height:190px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.16), transparent 65%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .coach-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(18,20,32,.12), 0 22px 46px rgba(48,32,140,.46);border-color:rgba(255,255,255,.30)}
+  .coach-card:active{transform:translateY(0) scale(.99)}
+  .coach-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-color-scheme: dark){
+    .coach-card{
+      background:
+        radial-gradient(120% 90% at 100% 0%, rgba(56,208,238,.28), transparent 55%),
+        radial-gradient(110% 100% at 0% 100%, rgba(255,120,210,.18), transparent 60%),
+        linear-gradient(140deg, #231862 0%, #3c28a8 50%, #1c2170 100%);
+      border-color:rgba(255,255,255,.20);
+      box-shadow:0 2px 4px rgba(0,0,0,.4), 0 18px 44px rgba(96,72,255,.34);
+    }
+  }
+  .coach-badge{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    height:24px;
+    padding:0 10px;
+    border-radius:999px;
+    background:linear-gradient(90deg, #ffe08a, #ffc24d);
+    color:#2b1700;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.2px;
+    line-height:1;
+    white-space:nowrap;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .coach-title{
+    display:block;
+    margin-top:2px;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    line-height:1.25;
+    color:#fff;
+    word-break:keep-all;
+  }
+  .coach-sub{
+    display:block;
+    margin-top:4px;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1.5;
+    color:rgba(255,255,255,.88);
+    word-break:keep-all;
+  }
+  .coach-deal{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:9px;
+    padding:11px 12px 12px;
+    border-radius:16px;
+    background:rgba(8,6,32,.34);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .coach-anchor{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:2px 8px;
+  }
+  .coach-was{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1.3;
+    color:rgba(255,255,255,.68);
+    text-decoration:line-through;
+    text-decoration-thickness:1.5px;
+    text-decoration-color:rgba(255,255,255,.62);
+    white-space:nowrap;
+  }
+  .coach-arrow{
+    font-size:13px;
+    font-weight:700;
+    line-height:1.3;
+    color:rgba(255,255,255,.72);
+  }
+  .coach-now{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    line-height:1.1;
+    color:#fff;
+    white-space:nowrap;
+  }
+  .coach-sub .sub-lead{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:rgba(255,255,255,.84);
+    line-height:1.45;
+  }
+  .coach-sub .sub-main{
+    display:block;
+    margin-top:2px;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-.015em;
+    line-height:1.4;
+    color:#fff;
+  }
+  .coach-after{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px 8px;
+  }
+  .coach-once{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:-.005em;
+    line-height:1.3;
+    color:rgba(255,255,255,.86);
+    white-space:nowrap;
+  }
+  .coach-save{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    height:24px;
+    padding:0 10px;
+    border-radius:999px;
+    background:linear-gradient(90deg,#93f7d9,#3fe3b4);
+    color:#04382b;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    line-height:1;
+    white-space:nowrap;
+    box-shadow:0 2px 10px rgba(0,0,0,.24);
+  }
+  .coach-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:100%;
+    height:44px;
+    margin-top:1px;
+    border-radius:999px;
+    background:#fff;
+    color:#241a78;
+    font-size:13.5px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    line-height:1;
+    white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+    transition:transform .16s ease;
+  }
+  .coach-btn .arr{display:inline-block;transition:transform .16s ease}
+  .coach-card:hover .coach-btn .arr{transform:translateX(3px)}
+
+  footer{
+    margin-top:18px;
+    text-align:center;
+    font-size:11px;
+    line-height:1.55;
+    color:var(--faint);
+  }
+  footer .status-mark{
+    display:inline-flex;
+    align-items:center;
+    height:22px;
+    margin-top:7px;
+    padding:0 9px;
+    border-radius:999px;
+    border:1px dashed var(--line-strong);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(22px + env(safe-area-inset-bottom, 0px));
+    transform:translate(-50%, 16px);
+    max-width:calc(100vw - 36px);
+    padding:11px 16px;
+    border-radius:999px;
+    background:var(--toast-bg);
+    color:var(--toast-ink);
+    font-size:12.5px;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    z-index:10;
+    white-space:nowrap;
+  }
+  .toast.on{opacity:1;transform:translate(-50%, 0)}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+  @media (max-width:374px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .hero h1{font-size:22.5px}
+    .hero-sub{font-size:13.5px}
+    .sechead h2{font-size:16px}
+    .coach-card{padding:15px 15px 14px}
+    .coach-title{font-size:20px}
+    .coach-sub{font-size:12.5px}
+    .coach-sub .sub-lead{font-size:12px}
+    .coach-sub .sub-main{font-size:14px}
+    .coach-deal{padding:10px 11px 11px}
+    .coach-was{font-size:12px}
+    .coach-save{height:23px;padding:0 9px;font-size:10.5px}
+    .coach-now{font-size:25px}
+    .coach-btn{height:42px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <a class="back" href="/" aria-label="허브로 돌아가기">← 허브로 돌아가기</a>
+      <span class="status-pill">출시 준비 중</span>
+    </div>
+
+    <header class="hero">
+      <span class="hero-badge">🎁 무료 리드 키트</span>
+      <h1>공짜 AI로 이것까지 된다고?<br>나 혼자 직원 6명 굴리는 법</h1>
+      <p class="hero-sub">월급 0원! 무료 AI 비서로 1인 수익 사업 시작하기</p>
+      <div class="hero-chips" aria-label="핵심 요약">
+        <span class="hero-chip">AI 직원 6명</span>
+        <span class="hero-chip">월급 0원</span>
+        <span class="hero-chip">자동 업그레이드</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="sec1-title">
+      <div class="sechead">
+        <span class="kicker">핵심 섹션 1</span>
+        <h2 id="sec1-title">“AI 직원 6명 · 스스로 진화하는 조직” 운영 구조도</h2>
+      </div>
+
+      <div class="diagram">
+        <svg class="org" viewBox="0 0 340 486" role="img" aria-label="운영 구조도: 대표님(승인·판단)에서 팀장 AI 1명(기획·지시·검수)을 거쳐 실무 6역할(기획·리서치, 제작·초안, 1차 검수, 채널 세팅, 예약 발행, 성과 기록)로 이어지고, 성과 기록·평가와 시장 상황 맞춤 업그레이드를 거친 뒤 재귀적 자기개선 루프 화살표로 다시 팀장 AI와 기획·리서치로 되돌아가는 순환 구조">
+          <defs>
+            <linearGradient id="gHero" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d5efc"/>
+              <stop offset="0.55" stop-color="#8b5cf6"/>
+              <stop offset="1" stop-color="#22c7e6"/>
+            </linearGradient>
+            <marker id="ah" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0.8 L9,5 L0,9.2 z" fill="#7a6cff"/>
+            </marker>
+            <marker id="ahLoop" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="loop-head" d="M0,0.8 L9,5 L0,9.2 z"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 대표님 -->
+          <rect x="44" y="6" width="208" height="52" rx="16" fill="url(#gHero)"/>
+          <text class="t-white" x="148" y="30" text-anchor="middle">대표님</text>
+          <text class="t-white-s" x="148" y="47" text-anchor="middle">승인 · 판단</text>
+          <path class="arrow" d="M148 58 V76" marker-end="url(#ah)"/>
+
+          <!-- 2. 팀장 AI -->
+          <rect class="box" x="28" y="78" width="240" height="54" rx="16"/>
+          <text class="t-main" x="148" y="102" text-anchor="middle">팀장 AI 1명</text>
+          <text class="t-sub" x="148" y="120" text-anchor="middle">기획 · 지시 · 검수</text>
+          <path class="arrow" d="M148 132 V148" marker-end="url(#ah)"/>
+
+          <!-- 3. 실무 6역할 -->
+          <rect class="pool" x="8" y="150" width="280" height="166" rx="20"/>
+          <text class="t-cap" x="22" y="171">실무 6역할 · 한 명당 한 종류 일만</text>
+
+          <rect class="chip c1" x="18" y="180" width="124" height="38" rx="12"/>
+          <text class="t-chip" x="80" y="204" text-anchor="middle">기획 · 리서치</text>
+          <rect class="chip c1" x="154" y="180" width="124" height="38" rx="12"/>
+          <text class="t-chip" x="216" y="204" text-anchor="middle">제작 · 초안</text>
+
+          <rect class="chip c3" x="18" y="224" width="124" height="38" rx="12"/>
+          <text class="t-chip" x="80" y="248" text-anchor="middle">1차 검수</text>
+          <rect class="chip c2" x="154" y="224" width="124" height="38" rx="12"/>
+          <text class="t-chip" x="216" y="248" text-anchor="middle">채널 세팅</text>
+
+          <rect class="chip c2" x="18" y="268" width="124" height="38" rx="12"/>
+          <text class="t-chip" x="80" y="292" text-anchor="middle">예약 발행</text>
+          <rect class="chip c4" x="154" y="268" width="124" height="38" rx="12"/>
+          <text class="t-chip" x="216" y="292" text-anchor="middle">성과 기록</text>
+
+          <path class="arrow" d="M148 316 V338" marker-end="url(#ah)"/>
+
+          <!-- 4. 성과 기록 · 평가 -->
+          <rect class="box-eval" x="18" y="340" width="260" height="54" rx="14"/>
+          <text class="t-stage" x="148" y="364" text-anchor="middle">성과 기록 · 평가</text>
+          <text class="t-sub" x="148" y="382" text-anchor="middle">조회·클릭·문의 숫자로 판정</text>
+
+          <path class="arrow" d="M148 394 V418" marker-end="url(#ah)"/>
+
+          <!-- 5. 시장 상황 맞춤 업그레이드 -->
+          <rect class="box-loop" x="18" y="420" width="260" height="54" rx="14"/>
+          <text class="t-stage" x="148" y="444" text-anchor="middle">시장 상황 맞춤 업그레이드</text>
+          <text class="t-sub" x="148" y="462" text-anchor="middle">전략·프롬프트·역할을 다음 회차에 반영</text>
+
+          <!-- 6. 재귀적 자기개선 루프: 하단에서 오른쪽으로 나가 위로 올라가 팀장 AI로 되돌아감 -->
+          <path class="loop" d="M278 447 H296 Q312 447 312 431 V126 Q312 105 291 105 H272" marker-end="url(#ahLoop)"/>
+          <text class="t-loop" x="332" y="268" text-anchor="middle" transform="rotate(-90 332 268)">↺ 재귀적 자기개선</text>
+        </svg>
+      </div>
+      <p class="diagram-note">↺ 성과 평가 후 시장에 맞게 전략을 고쳐, 다시 기획·리서치부터 재귀적으로 자기개선됩니다.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="sec2-title">
+      <div class="sechead">
+        <span class="kicker">핵심 섹션 2</span>
+        <h2 id="sec2-title">무료 공개 범위 vs 키트 원본 파일 구성</h2>
+      </div>
+
+      <div class="scope">
+        <div class="scope-card free">
+          <div class="scope-head">
+            <span class="scope-ico" aria-hidden="true">🆓</span>
+            <strong>무료 공개 (이 페이지)</strong>
+            <span class="scope-tag">FREE</span>
+          </div>
+          <ul class="scope-list">
+            <li><span class="mk ok" aria-hidden="true">✓</span>전체 개념도·흐름도</li>
+            <li><span class="mk ok" aria-hidden="true">✓</span>실패·반려 기록</li>
+            <li><span class="mk ok" aria-hidden="true">✓</span>핵심 체크리스트 맛보기</li>
+          </ul>
+        </div>
+
+        <div class="scope-card kit">
+          <div class="scope-head">
+            <span class="scope-ico" aria-hidden="true">🎁</span>
+            <strong>무료 키트 수령 시 제공</strong>
+            <span class="scope-tag">KIT</span>
+          </div>
+          <ul class="scope-list">
+            <li><span class="mk num" aria-hidden="true">1</span>역할·권한표 빈 템플릿</li>
+            <li><span class="mk num" aria-hidden="true">2</span>성과 평가 · 자동 개선 운영 규칙표</li>
+            <li><span class="mk num" aria-hidden="true">3</span>외부 공개 전 QC 체크표</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="trust-note">* 일부 고급 기능·대량 제작 시 유료 플랜 또는 사용 한도 제한이 있을 수 있습니다.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="sec3-title">
+      <div class="sechead">
+        <span class="kicker">핵심 섹션 3</span>
+        <h2 id="sec3-title">출시 알림 신청 자리<span class="h2-sub">구글 폼 3문항 · 연결 예정</span></h2>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head">
+          <span class="form-logo" aria-hidden="true">📝</span>
+          <strong>출시 알림 신청</strong>
+          <span class="tag">구글 폼 연결 예정</span>
+        </div>
+
+        <ol class="qlist">
+          <li class="q">
+            <div class="q-label">
+              <span class="q-num" aria-hidden="true">1</span>
+              <span class="q-name">이메일</span>
+              <span class="q-req must">필수</span>
+            </div>
+            <div class="q-input" aria-hidden="true">이메일 주소를 입력해 주세요</div>
+          </li>
+          <li class="q">
+            <div class="q-label">
+              <span class="q-num" aria-hidden="true">2</span>
+              <span class="q-name">가장 궁금한 주제</span>
+              <span class="q-req must">필수</span>
+            </div>
+            <div class="q-input" aria-hidden="true">예: AI 직원 역할 나누기, 성과 평가 · 자동 개선</div>
+          </li>
+          <li class="q">
+            <div class="q-label">
+              <span class="q-num" aria-hidden="true">3</span>
+              <span class="q-name">가장 먼저 맡기고 싶은 일 1줄</span>
+              <span class="q-req opt">선택</span>
+            </div>
+            <div class="q-input" aria-hidden="true">예: 주 3회 블로그 글 초안 맡기기</div>
+          </li>
+        </ol>
+
+        <button type="button" class="cta" id="notifyBtn">무료 키트 출시 알림 신청하기</button>
+        <p class="tiny-note">※ 아직 신청을 받지 않습니다 · 구글 폼 연결 후 이 버튼으로 신청할 수 있어요.</p>
+      </div>
+
+    </section>
+
+    <a class="coach-card" href="#" id="coachLink" aria-label="1:1 원격 세팅 코칭 · 직접 구축이 막막하시다면? · 이번 달 한정 선착순 5팀 · 월 인건비 300만 원 이상 대신, 하루 만에 같이 완성 · 정가 120만 원에서 선착순 20만 원 할인한 100만 원 · 단 1회 결제 · 문의 준비 중">
+      <span class="coach-badge">이번 달 한정 · 선착순 5팀</span>
+      <span class="coach-body">
+        <strong class="coach-title">직접 구축이 막막하시다면?</strong>
+        <span class="coach-sub"><span class="sub-lead">월 인건비 300만 원+ 대신,</span> <span class="sub-main">하루 만에 같이 완성</span></span>
+      </span>
+      <span class="coach-deal">
+        <span class="coach-anchor">
+          <del class="coach-was">정가 120만 원</del>
+          <span class="coach-arrow" aria-hidden="true">→</span>
+          <span class="coach-now">100만 원</span>
+        </span>
+        <span class="coach-after">
+          <span class="coach-once">단 1회 결제</span>
+          <span class="coach-save">선착순 20만 원 할인</span>
+        </span>
+      </span>
+      <span class="coach-btn">문의 준비 중 <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+
+    <footer>
+      <div>© 2026 @supergreat_ai · 본 페이지의 일부 링크는 추후 제휴 수수료가 포함될 수 있습니다.</div>
+      <span class="status-mark">출시 준비 중</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      var toast = document.getElementById('toast');
+      var timer = null;
+      function show(msg){
+        toast.textContent = msg;
+        toast.classList.add('on');
+        clearTimeout(timer);
+        timer = setTimeout(function(){ toast.classList.remove('on'); }, 2400);
+      }
+      document.getElementById('notifyBtn').addEventListener('click', function(){
+        show('🎁 출시 준비 중 · 알림 신청은 곧 열립니다');
+      });
+      document.getElementById('coachLink').addEventListener('click', function(e){
+        e.preventDefault();
+        show('💬 1:1 AI 원격 세팅 코칭 · 문의 준비 중입니다');
+      });
+    })();
+  </script>
+</body>
+</html>
