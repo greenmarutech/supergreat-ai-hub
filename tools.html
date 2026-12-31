@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>실전 AI 도구 모음 | @supergreat_ai</title>
+<meta name="description" content="직접 써 본 AI 도구만 솔직하게, 테스트 중인 도구는 투명하게. 영상·이미지·자동화 제작 도구 모음">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실전 AI 도구 모음 | @supergreat_ai">
+<meta property="og:description" content="직접 써 본 도구만 솔직하게, 테스트 중인 도구는 투명하게.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<!-- Pretendard CDN(선택) · index.html 과 동일. 실패 시 시스템 한글 폰트로 자동 폴백 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5efc'/%3E%3Cstop offset='1' stop-color='%2322c7e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --ink:#141824;
+    --sub:#5c6478;
+    --line:rgba(20,24,36,.08);
+    --accent:#5b4bff;
+    --shadow:0 10px 30px rgba(28,36,64,.07);
+    --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    min-height:100svh;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Noto Sans",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    color:var(--ink);
+    background:
+      radial-gradient(640px 420px at 18% 0%,rgba(139,122,255,.22),transparent 65%),
+      radial-gradient(560px 380px at 88% 6%,rgba(86,214,218,.20),transparent 62%),
+      var(--bg);
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  .wrap{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:20px 18px 40px;
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 13px;border-radius:999px;
+    background:rgba(255,255,255,.92);
+    border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;
+    font-size:13px;font-weight:700;
+    box-shadow:0 4px 14px rgba(20,24,36,.05);
+    white-space:nowrap;
+  }
+  .badge{
+    font-size:11.5px;font-weight:700;color:var(--accent);
+    background:rgba(91,75,255,.10);
+    padding:5px 10px;border-radius:999px;
+    white-space:nowrap;
+  }
+  header{text-align:center;margin-bottom:18px}
+  .kicker{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:6px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;line-height:1.3}
+  .lead{font-size:13.5px;color:var(--sub);line-height:1.55}
+
+  /* ── 제휴 고지 (disclosure.active=true 일 때만 표시) ── */
+  .disclosure{
+    padding:12px 13px;
+    border-radius:15px;
+    background:rgba(255,255,255,.80);
+    border:1px solid rgba(20,24,36,.14);
+    font-size:12px;
+    color:#454c60;
+    line-height:1.55;
+  }
+  .dp-text strong{font-weight:800;color:var(--ink)}
+
+  /* ── 섹션 ── */
+  .sec{margin-top:24px}
+  .sechead{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:0 4px;margin-bottom:12px;
+  }
+  .secletter{
+    flex:0 0 26px;height:26px;border-radius:9px;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:800;letter-spacing:.02em;
+    margin-top:1px;
+  }
+  .secletter.a{background:rgba(18,165,116,.12);color:#0d8c65}
+  .secletter.b{background:rgba(240,150,30,.16);color:#a86200}
+  .sechead-txt{flex:1;min-width:0}
+  .sechead h2{
+    font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;
+  }
+  .sec-pill{
+    display:inline-block;
+    padding:3px 8px;border-radius:999px;
+    font-size:10.5px;font-weight:700;letter-spacing:0;
+    color:#a86200;background:rgba(240,150,30,.12);
+    border:1px solid rgba(240,150,30,.26);
+    white-space:nowrap;
+  }
+  .sechead p{font-size:12px;color:var(--sub);line-height:1.45;margin-top:3px;text-wrap:balance}
+
+  .cards{display:flex;flex-direction:column;gap:12px}
+
+  /* ── 도구 카드 ── */
+  .tool{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+    padding:15px 15px 14px;
+  }
+  .tool-top{display:flex;align-items:center;gap:11px}
+  .ico{
+    width:44px;height:44px;border-radius:13px;flex:0 0 44px;
+    display:grid;place-items:center;font-size:20px;line-height:1;
+  }
+  .ico svg{width:22px;height:22px;display:block}
+  .t-cf{background:#fff2e6;color:#e06a12}
+  .t-gh{background:#f1edff;color:#1f2430}
+  .t-sm{background:#fff1f3;color:#d94f86}
+  .t-oc{background:#e7f6f7;color:#0f8fa8}
+  .tool-name{
+    flex:1;min-width:0;
+    font-size:15.5px;font-weight:800;letter-spacing:-.015em;line-height:1.3;
+  }
+  .badge-pill{
+    flex:none;
+    padding:4px 9px;border-radius:999px;
+    font-size:11px;font-weight:700;white-space:nowrap;
+    line-height:1.4;
+  }
+  .badge-pill.use{
+    color:#0b7f5e;background:rgba(18,165,116,.10);
+    border:1px solid rgba(18,165,116,.22);
+  }
+  .badge-pill.plan{
+    color:#a85b00;background:rgba(245,158,11,.12);
+    border:1px solid rgba(245,158,11,.28);
+  }
+  .desc{
+    margin-top:11px;
+    font-size:13px;color:#394054;line-height:1.55;
+  }
+  .terms{
+    margin-top:10px;
+    padding:9px 11px;
+    border-radius:12px;
+    background:#f7f8fc;
+    border:1px solid rgba(91,75,255,.13);
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;
+    font-size:12px;line-height:1.45;color:#31406b;
+  }
+  .terms-k{
+    flex:none;
+    padding:2px 6px;border-radius:6px;
+    background:rgba(91,75,255,.10);
+    color:var(--accent);
+    font-size:10.5px;font-weight:800;letter-spacing:.01em;
+    white-space:nowrap;
+  }
+  .terms-v{font-weight:700;letter-spacing:-.01em}
+
+  .tool-foot{
+    margin-top:12px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .recipe-chip{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:6px 10px;border-radius:999px;
+    background:rgba(91,75,255,.08);
+    color:var(--accent);
+    font-size:11.5px;font-weight:700;
+    text-decoration:none;white-space:nowrap;
+  }
+  .recipe-chip .ch{font-size:13px;font-weight:800;line-height:1}
+  .btn-site{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:9px 13px;border-radius:11px;
+    background:rgba(91,75,255,.10);
+    color:var(--accent);
+    font-size:12.5px;font-weight:800;
+    text-decoration:none;white-space:nowrap;
+    border:1px solid rgba(91,75,255,.16);
+  }
+  .btn-site:active{opacity:.75}
+  .btn-site svg{width:12px;height:12px}
+  .btn-wait{
+    display:block;width:100%;
+    padding:11px 12px;border-radius:12px;
+    background:#eef0f6;
+    border:1px dashed #cfd4e0;
+    color:#8b92a5;
+    font-size:12.5px;font-weight:700;
+    text-align:center;
+    cursor:not-allowed;
+    font-family:inherit;
+  }
+
+  /* ── 하단 CTA ── */
+  .cta-card{
+    margin-top:26px;
+    padding:20px 16px 16px;
+    border-radius:22px;
+    text-align:center;
+    background:linear-gradient(160deg,rgba(91,75,255,.09),rgba(86,214,218,.10)),#fff;
+    border:1px solid rgba(91,75,255,.16);
+    box-shadow:var(--shadow);
+  }
+  .cta-card h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .cta-card p{margin-top:6px;font-size:12.5px;color:var(--sub);line-height:1.55;text-wrap:balance}
+  .cta-btn{
+    margin-top:14px;
+    display:block;
+    padding:14px 16px;border-radius:15px;
+    background:linear-gradient(135deg,#5b4bff,#6b7bff);
+    color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 8px 20px rgba(91,75,255,.26);
+  }
+  .cta-btn:active{opacity:.85}
+
+  .note{
+    margin-top:18px;
+    text-align:center;
+    font-size:11.5px;color:#788096;line-height:1.6;
+  }
+  .state{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+    padding:22px 16px;
+    text-align:center;
+    font-size:13.5px;
+    color:var(--sub);
+    line-height:1.6;
+    margin-top:24px;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="/">← @supergreat_ai</a>
+      <span class="badge" id="heroBadge">실전 AI 도구 모음</span>
+    </div>
+
+    <header>
+      <div class="kicker" id="heroKicker">REAL AI TOOLS</div>
+      <h1 id="heroTitle">내가 쓰는 AI 도구 모음</h1>
+      <p class="lead" id="heroLead">직접 써 본 도구만 솔직하게,<br>테스트 중인 도구는 투명하게.</p>
+    </header>
+
+    <!-- 제휴 고지: data.disclosure.active=true 일 때만 표시 -->
+    <div id="disclosureSlot"></div>
+
+    <!-- 섹션 A/B: data/tools.json (schema v2)을 읽어 자동 렌더 (아래 스크립트) -->
+    <div id="sectionsSlot" aria-live="polite">
+      <div class="state">도구 목록을 불러오는 중…</div>
+    </div>
+
+    <!-- 하단 4번 카드 유도 CTA -->
+    <div id="ctaSlot"></div>
+
+    <noscript>
+      <a class="cta-btn" href="/data/tools.json">도구 데이터(JSON) 바로 보기</a>
+    </noscript>
+
+    <p class="note">
+      © 2026 @supergreat_ai · 직접 써 본 도구만 솔직하게 정리합니다.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      var EXTERNAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+      var ICONS = {
+        'cloudflare-pages': { tone: 't-cf', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>' },
+        'github': { tone: 't-gh', svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>' },
+        'submagic': { tone: 't-sm', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>' },
+        'opusclip': { tone: 't-oc', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>' }
+      };
+      var FALLBACK_ICON = { tone: 't-gh', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6"/></svg>' };
+
+      function setText(id, value) {
+        if (!value) return;
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function renderHero(hero) {
+        hero = hero || {};
+        setText('heroBadge', hero.badge);
+        setText('heroKicker', hero.kicker);
+        setText('heroTitle', hero.title);
+        setText('heroLead', hero.subtitle);
+      }
+
+      // 제휴 고지: 실제 제휴 링크가 켜져(active=true) 있을 때만 표시
+      function renderDisclosure(disc) {
+        var slot = document.getElementById('disclosureSlot');
+        if (!slot) return;
+        if (!disc || disc.active !== true || !disc.text) {
+          slot.innerHTML = '';
+          return;
+        }
+        slot.innerHTML =
+          '<aside class="disclosure" role="note" aria-label="제휴 링크 고지">' +
+            '<p class="dp-text"><strong>' + esc(disc.label || '광고') + '</strong> · ' + esc(disc.text) + '</p>' +
+          '</aside>';
+      }
+
+      function itemHtml(item) {
+        var p = [];
+        var ic = ICONS[item.id] || FALLBACK_ICON;
+        var badgeCls = item.isAffiliate ? 'plan' : 'use';
+
+        p.push('<article class="tool" data-id="' + esc(item.id) + '">');
+        p.push('<div class="tool-top">');
+        p.push('<span class="ico ' + ic.tone + '" aria-hidden="true">' + ic.svg + '</span>');
+        p.push('<h3 class="tool-name">' + esc(item.name) + '</h3>');
+        p.push('<span class="badge-pill ' + badgeCls + '">' + esc(item.badge) + '</span>');
+        p.push('</div>');
+        if (item.summary) p.push('<p class="desc">' + esc(item.summary) + '</p>');
+        if (item.commissionNote) {
+          p.push('<div class="terms"><span class="terms-k">제휴 조건</span><span class="terms-v">' + esc(item.commissionNote) + '</span></div>');
+        }
+
+        var hasUrl = typeof item.url === 'string' && item.url.length > 0;
+        if (item.isAffiliate && !hasUrl) {
+          // 가짜 링크 0건: url이 비어 있으면 비활성 버튼만
+          p.push('<div class="tool-foot">');
+          p.push('<button class="btn-wait" type="button" disabled aria-disabled="true">' + esc(item.ctaLabel || '테스트 준비 중') + '</button>');
+          p.push('</div>');
+        } else if (hasUrl) {
+          p.push('<div class="tool-foot">');
+          if (item.recipeLabel) {
+            p.push('<a class="recipe-chip" href="/recipes">' + esc(item.recipeLabel) + ' <span class="ch" aria-hidden="true">›</span></a>');
+          } else {
+            p.push('<span></span>');
+          }
+          p.push('<a class="btn-site" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.ctaLabel || '공식 사이트') + EXTERNAL + '</a>');
+          p.push('</div>');
+        }
+        p.push('</article>');
+        return p.join('');
+      }
+
+      function sectionHtml(sec, si) {
+        var p = [];
+        p.push('<section class="sec" id="' + esc(sec.id) + '" aria-label="' + esc(sec.title) + '">');
+        p.push('<div class="sechead">');
+        p.push('<span class="secletter ' + (si === 0 ? 'a' : 'b') + '" aria-hidden="true">' + esc(sec.letter || (si === 0 ? 'A' : 'B')) + '</span>');
+        p.push('<div class="sechead-txt">');
+        p.push('<h2>' + esc(sec.title) + (sec.tag ? '<span class="sec-pill">' + esc(sec.tag) + '</span>' : '') + '</h2>');
+        if (sec.subtitle) p.push('<p>' + esc(sec.subtitle) + '</p>');
+        p.push('</div></div>');
+        p.push('<div class="cards">');
+        (sec.items || []).forEach(function (item) { p.push(itemHtml(item)); });
+        p.push('</div>');
+        p.push('</section>');
+        return p.join('');
+      }
+
+      function renderCta(cta) {
+        var slot = document.getElementById('ctaSlot');
+        if (!slot || !cta || !cta.title) return;
+        slot.innerHTML =
+          '<section class="cta-card" aria-label="협업 문의">' +
+            '<h2>' + esc(cta.title) + '</h2>' +
+            (cta.body ? '<p>' + esc(cta.body) + '</p>' : '') +
+            '<a class="cta-btn" href="' + esc(cta.href || '/#contact') + '">' + esc(cta.label || '협업 문의 보기') + ' <span aria-hidden="true">→</span></a>' +
+          '</section>';
+      }
+
+      function render(d) {
+        d = d || {};
+        renderHero(d.hero);
+        renderDisclosure(d.disclosure);
+        var sections = d.sections;
+        var slot = document.getElementById('sectionsSlot');
+        if (!Array.isArray(sections) || !sections.length) {
+          slot.innerHTML = '<div class="state">아직 공개된 도구가 없어요.<br>곧 정리해서 올릴게요.</div>';
+          return;
+        }
+        var html = sections.filter(function (s) { return s && s.title; }).map(sectionHtml).join('');
+        slot.innerHTML = html || '<div class="state">아직 공개된 도구가 없어요.<br>곧 정리해서 올릴게요.</div>';
+        renderCta(d.footerCta);
+      }
+
+      fetch('./data/tools.json', { cache: 'no-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(render)
+        .catch(function (err) {
+          if (window.console) console.warn('tools.json load failed:', err);
+          var slot = document.getElementById('sectionsSlot');
+          if (slot) slot.innerHTML = '<div class="state">도구 목록을 불러오지 못했어요.<br>잠시 후 다시 새로고침해 주세요.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

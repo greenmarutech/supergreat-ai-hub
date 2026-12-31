@@ -6,11 +6,12 @@
 
 ```
 supergreat-ai-hub/
-├── index.html          # 메인 링크 허브 (v3 디자인 그대로)
+├── index.html          # 메인 링크 허브 (v3 디자인 그대로 · 카드 1→/tools, 카드 2→/recipes)
 ├── recipes.html        # /recipes 페이지 — data/recipes.json을 읽어 아코디언 자동 렌더
+├── tools.html          # /tools 페이지 — data/tools.json(schema 2)을 읽어 도구 카드 자동 렌더
 ├── data/
 │   ├── recipes.json    # 공개 레시피 목록 (현재 5선)
-│   └── tools.json      # AI 도구 모음 데이터 (지금은 items: [] · 카드 1은 '연결 예정')
+│   └── tools.json      # AI 도구 모음 데이터 (schema 2 · 실사용 2 + 테스트 예정 2)
 └── README.md
 ```
 
@@ -18,8 +19,9 @@ supergreat-ai-hub/
 |---|---|
 | `/` | `index.html` |
 | `/recipes` | `recipes.html` (Cloudflare Pages가 `recipes.html`을 `/recipes`로 서빙) |
+| `/tools` | `tools.html` (Cloudflare Pages가 `tools.html`을 `/tools`로 서빙) |
 | `/data/recipes.json` | `data/recipes.json` (JSON, `Content-Type: application/json`) |
-| `/data/tools.json` | `data/tools.json` |
+| `/data/tools.json` | `data/tools.json` (JSON, `Content-Type: application/json`) |
 
 ## 새 레시피 1건 추가하는 방법 (3단계)
 
@@ -83,9 +85,16 @@ supergreat-ai-hub/
 ### 로딩 실패 시
 `data/recipes.json`을 못 읽거나 JSON이 깨져 있으면 페이지에는 **"레시피를 불러오지 못했어요. 잠시 후 다시 새로고침해 주세요."** 안내가 표시됩니다. (흰 화면·빈 페이지로 깨지지 않음)
 
-## AI 도구 데이터 (`data/tools.json`)
+## AI 도구 페이지 (`tools.html` · `data/tools.json`)
 
-지금은 `"items": []` 인 준비 중 상태이며, `index.html`의 카드 1(`내가 쓰는 AI 도구 모음`)은 **`연결 예정`** 그대로입니다. 도구 목록이 확정되면 `items`에 추가하고 카드 1을 연결합니다.
+`index.html` 카드 1(`내가 쓰는 AI 도구 모음`)이 `/tools`로 연결됩니다. `tools.html`은 `fetch('./data/tools.json')`으로 데이터를 읽어 히어로·제휴 고지·섹션 A/B 카드·하단 CTA를 자동 렌더합니다. 응답이 없거나 JSON이 깨지면 **"도구 목록을 불러오지 못했어요. 잠시 후 다시 새로고침해 주세요."** 안내를 표시합니다.
+
+- **schema 2** 구조: `hero` · `disclosure` · `sections[]` · `footerCta`
+- `sections[].items[]` 주요 필드: `id`(아이콘 매핑) · `name` · `badge` · `isAffiliate` · `summary` · `commissionNote` · `recipeId` · `recipeLabel` · `url` · `ctaLabel`
+- **제휴 고지 스위치**: `disclosure.active`가 `true`일 때만 상단에 한국어 확정형 고지(`광고 · 일부 도구 링크는 제휴 링크입니다. 해당 링크로 결제가 발생하면 소정의 수수료를 지급받습니다.`)가 표시됩니다. 지금처럼 제휴 링크가 없을 때는 `false`로 두어 아무 고지도 노출되지 않습니다.
+- **제휴 링크가 아직 없으면**: `url: ""`로 두면 카드 하단에 비활성 **`테스트 준비 중`** 버튼만 표시됩니다 (가짜 링크 0건).
+- 새 도구 추가·문구 수정은 `data/tools.json`만 고쳐 `git push`하면 됩니다 (`tools.html` 수정 불필요).
+- 하단 CTA는 `footerCta.href` (`/#contact`)로 메인 4번 카드(`id="contact"`)에 연결됩니다.
 
 ## 메인 허브 카드 링크 교체 방법 (`index.html`)
 
@@ -100,10 +109,10 @@ supergreat-ai-hub/
 ```bash
 cd supergreat-ai-hub
 python3 -m http.server 8765
-# http://127.0.0.1:8765/  ·  http://127.0.0.1:8765/recipes
+# http://127.0.0.1:8765/  ·  http://127.0.0.1:8765/recipes  ·  http://127.0.0.1:8765/tools.html
 ```
 
-`recipes.html`은 `fetch('data/recipes.json')`을 쓰므로 `file://`로 열면 JSON을 못 읽습니다. 반드시 HTTP 서버로 확인하세요.
+`recipes.html`·`tools.html`은 각각 `fetch('data/recipes.json')` · `fetch('./data/tools.json')`을 쓰므로 `file://`로 열면 JSON을 못 읽습니다. 반드시 HTTP 서버로 확인하세요. (정적 서버는 `/tools` 확장자 없는 경로를 몰라 `tools.html`로 접속합니다. Cloudflare Pages에서는 `/tools`로 서빙됩니다.)
 
 ## 자동 배포 (Cloudflare Pages)
 

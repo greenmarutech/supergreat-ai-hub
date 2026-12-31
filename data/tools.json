@@ -1,8 +1,83 @@
 {
-  "schema": 1,
-  "updated": "2026-12-30",
+  "schema": 2,
+  "updated": "2026-12-31",
   "card": "내가 쓰는 AI 도구 모음",
-  "status": "준비 중",
-  "note": "카드 1(내가 쓰는 AI 도구 모음)은 index.html에서 아직 '연결 예정' 상태입니다. 제휴 링크가 확정되면 이 파일의 items에 추가하고 카드 링크를 연결합니다.",
-  "items": []
+  "hero": {
+    "badge": "실전 AI 도구 모음",
+    "kicker": "REAL AI TOOLS",
+    "title": "내가 쓰는 AI 도구 모음",
+    "subtitle": "직접 써 본 도구만 솔직하게, 테스트 중인 도구는 투명하게."
+  },
+  "disclosure": {
+    "active": false,
+    "label": "광고",
+    "text": "일부 도구 링크는 제휴 링크입니다. 해당 링크로 결제가 발생하면 소정의 수수료를 지급받습니다."
+  },
+  "sections": [
+    {
+      "id": "in_use",
+      "letter": "A",
+      "title": "지금 직접 쓰는 도구",
+      "subtitle": "실제 운영 중인 환경입니다 (제휴 아님 · 공식 페이지)",
+      "items": [
+        {
+          "id": "cloudflare-pages",
+          "name": "Cloudflare Pages",
+          "badge": "실사용",
+          "isAffiliate": false,
+          "summary": "정적 링크 허브와 /recipes 페이지를 무료로 배포·운영할 때 씁니다.",
+          "recipeId": "cf-pages-hub",
+          "recipeLabel": "레시피 3·4호 연결",
+          "url": "https://pages.cloudflare.com/",
+          "ctaLabel": "공식 사이트"
+        },
+        {
+          "id": "github",
+          "name": "GitHub",
+          "badge": "실사용",
+          "isAffiliate": false,
+          "summary": "JSON 파일 1개만 올려도 웹페이지가 자동 배포되도록 연결한 저장소입니다.",
+          "recipeId": "link-hub-auto-deploy",
+          "recipeLabel": "레시피 4호 연결",
+          "url": "https://github.com/",
+          "ctaLabel": "공식 사이트"
+        }
+      ]
+    },
+    {
+      "id": "planned_affiliate",
+      "letter": "B",
+      "title": "도입·테스트 예정",
+      "tag": "PayPal 단일 통로",
+      "subtitle": "실사용 검증 후 제휴 링크를 켤 후보입니다",
+      "items": [
+        {
+          "id": "submagic",
+          "name": "Submagic",
+          "badge": "테스트 예정",
+          "isAffiliate": true,
+          "commissionNote": "공식 기준 30% · 유지 기간 내내 (PayPal $50)",
+          "summary": "쇼츠 자막·후크·자동 줌 편집 효율 검증 예정입니다.",
+          "url": "",
+          "ctaLabel": "테스트 준비 중"
+        },
+        {
+          "id": "opusclip",
+          "name": "OpusClip",
+          "badge": "테스트 예정",
+          "isAffiliate": true,
+          "commissionNote": "약관 기준 25% · 최대 12개월 (PayPal $20)",
+          "summary": "긴 영상을 세로형 쇼츠로 자동 클리핑하는 품질 검증 예정입니다.",
+          "url": "",
+          "ctaLabel": "테스트 준비 중"
+        }
+      ]
+    }
+  ],
+  "footerCta": {
+    "title": "툴만 골라 놓고 세팅에서 막히시나요?",
+    "body": "소상공인 AI 마케팅 · 업무 자동화 세팅 및 협업 문의는 메인 4번 카드로 연결됩니다.",
+    "label": "협업 문의 보기",
+    "href": "/#contact"
+  }
 }
