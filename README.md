@@ -9,7 +9,7 @@ supergreat-ai-hub/
 ├── index.html          # 메인 링크 허브 (v3 디자인 그대로)
 ├── recipes.html        # /recipes 페이지 — data/recipes.json을 읽어 아코디언 자동 렌더
 ├── data/
-│   ├── recipes.json    # 공개 레시피 목록 (현재 4선)
+│   ├── recipes.json    # 공개 레시피 목록 (현재 5선)
 │   └── tools.json      # AI 도구 모음 데이터 (지금은 items: [] · 카드 1은 '연결 예정')
 └── README.md
 ```
