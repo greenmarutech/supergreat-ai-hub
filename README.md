@@ -7,9 +7,12 @@
 ```
 supergreat-ai-hub/
 ├── index.html          # 메인 링크 허브 v4 (5장 카드 · 1→/ai-org, 3→/recipes, 4→/tools, 2·5·하단 CTA는 준비 중 토스트)
-├── ai-org.html         # /ai-org 페이지 — 무료 AI 조직 구성 키트 (출시 알림 신청 버튼·코칭 카드는 준비 중 토스트)
+├── ai-org.html         # /ai-org 페이지 — 무료 AI 조직 구성 키트 (섹션 1: 12인 AI 팀 조직도 v2 포스터 · 출시 알림 신청 버튼·코칭 카드는 준비 중 토스트)
 ├── recipes.html        # /recipes 페이지 — data/recipes.json을 읽어 아코디언 자동 렌더
 ├── tools.html          # /tools 페이지 — data/tools.json(schema 2)을 읽어 도구 카드 자동 렌더
+├── assets/
+│   ├── ai-team-12-org-v2.png   # 12인 AI 팀 역할 조직도 v2 원본 (864×1152 · 890KB · 외부 공개용 보안 마스킹판)
+│   └── ai-team-12-org-v2.webp  # 같은 이미지 WebP 최적화본 (q98 · 132KB · <picture> 우선 서빙)
 ├── data/
 │   ├── recipes.json    # 공개 레시피 목록 (현재 5선)
 │   └── tools.json      # AI 도구 모음 데이터 (schema 2 · 실사용 2 + 테스트 예정 2)
@@ -22,6 +25,7 @@ supergreat-ai-hub/
 | `/ai-org` | `ai-org.html` (Cloudflare Pages가 `ai-org.html`을 `/ai-org`로 서빙 · 출시 준비 중 안내 페이지) |
 | `/recipes` | `recipes.html` (Cloudflare Pages가 `recipes.html`을 `/recipes`로 서빙) |
 | `/tools` | `tools.html` (Cloudflare Pages가 `tools.html`을 `/tools`로 서빙) |
+| `/assets/ai-team-12-org-v2.webp` · `.png` | `assets/ai-team-12-org-v2.webp` (132KB) · `.png` (890KB) — `/ai-org` 섹션 1 조직도 포스터 |
 | `/data/recipes.json` | `data/recipes.json` (JSON, `Content-Type: application/json`) |
 | `/data/tools.json` | `data/tools.json` (JSON, `Content-Type: application/json`) |
 
@@ -126,3 +130,7 @@ python3 -m http.server 8765
 - GitHub `greenmarutech/supergreat-ai-hub` (Public) `main`에 v4 푸시 완료 (`aa56c39`)
 - 라이브 `supergreat-ai.pages.dev`는 아직 **v3 Direct Upload 배포본**(`index.html` + 하드코딩 `recipes.html`). 새 파일과 화면은 동일.
 - **남은 1단계(사용자 승인)**: Cloudflare 대시보드 → Workers 및 Pages → `supergreat-ai` → 설정 → 빌드 → Git 리포지토리 **연결** → Git 계정 `+ 새로운 GitHub 연결`(GitHub 로그인·승인) → 리포지토리 `greenmarutech/supergreat-ai-hub` · 프로덕션 분기 `main` · 빌드 명령 비움 · 빌드 출력 디렉터리 `/` → **연결**. 연결되면 이후 `git push`만으로 자동 배포된다.
+
+### 2027-01-01 업데이트
+- `/ai-org` 섹션 1 조직도: 인라인 SVG(구 `실무 6역할` 구조) → **12인 AI 팀 역할 조직도 v2 포스터**(`assets/ai-team-12-org-v2.webp`·`.png`, `alt="12인 AI 팀 역할 조직도 (상시 운영 7 · 교차 검증 3 · 자동화·렌더 2)"`)로 교체. 이미지 클릭 시 원본 PNG 새 창.
+- 제목·설명 문구 구버전 인원 표기(`직원 6명`·`6역할`) → **`12인 AI 팀 (7+3+2)`** 로 동기화.
