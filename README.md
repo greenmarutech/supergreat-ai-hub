@@ -6,13 +6,15 @@
 
 ```
 supergreat-ai-hub/
-├── index.html          # 메인 링크 허브 v4 (5장 카드 · 1→/ai-org, 3→/recipes, 4→/tools, 2·5·하단 CTA는 준비 중 토스트)
+├── index.html          # 메인 링크 허브 v4 (5장 카드 · 1→/ai-org, 2→/app-dev, 3→/recipes, 4→/tools, 5·하단 CTA는 준비 중 토스트)
 ├── ai-org.html         # /ai-org 페이지 — 무료 AI 조직 구성 키트 (섹션 1: 12인 AI 팀 조직도 v2 포스터 · 출시 알림 신청 버튼·코칭 카드는 준비 중 토스트)
+├── app-dev.html        # /app-dev 페이지 — 비개발자 앱 개발 사례·가이드 v2 (실전 사례 4종 + 5단계 가이드 + 복사 프롬프트 + 보안 마스킹 체크리스트 · 전 화면 예시 데이터)
 ├── recipes.html        # /recipes 페이지 — data/recipes.json을 읽어 아코디언 자동 렌더
 ├── tools.html          # /tools 페이지 — data/tools.json(schema 2)을 읽어 도구 카드 자동 렌더
 ├── assets/
 │   ├── ai-team-12-org-v2.png   # 12인 AI 팀 역할 조직도 v2 원본 (864×1152 · 890KB · 외부 공개용 보안 마스킹판)
-│   └── ai-team-12-org-v2.webp  # 같은 이미지 WebP 최적화본 (q98 · 132KB · <picture> 우선 서빙)
+│   ├── ai-team-12-org-v2.webp  # 같은 이미지 WebP 최적화본 (q98 · 132KB · <picture> 우선 서빙)
+│   └── app-dev-inventory-demo-v2.png # /app-dev 대표 사례 #1 가상 목업 (3200×2100 · 762KB · ₩60,000,000 통일판 · og:image 공유 카드)
 ├── data/
 │   ├── recipes.json    # 공개 레시피 목록 (현재 5선)
 │   └── tools.json      # AI 도구 모음 데이터 (schema 2 · 실사용 2 + 테스트 예정 2)
@@ -23,9 +25,11 @@ supergreat-ai-hub/
 |---|---|
 | `/` | `index.html` (허브 v4 · 카드 1 "무료 AI 조직 구성 키트" → `/ai-org`) |
 | `/ai-org` | `ai-org.html` (Cloudflare Pages가 `ai-org.html`을 `/ai-org`로 서빙 · 출시 준비 중 안내 페이지) |
+| `/app-dev` | `app-dev.html` (Cloudflare Pages가 `app-dev.html`을 `/app-dev`로 서빙 · 비개발자 앱 개발 사례·가이드 v2) |
 | `/recipes` | `recipes.html` (Cloudflare Pages가 `recipes.html`을 `/recipes`로 서빙) |
 | `/tools` | `tools.html` (Cloudflare Pages가 `tools.html`을 `/tools`로 서빙) |
 | `/assets/ai-team-12-org-v2.webp` · `.png` | `assets/ai-team-12-org-v2.webp` (132KB) · `.png` (890KB) — `/ai-org` 섹션 1 조직도 포스터 |
+| `/assets/app-dev-inventory-demo-v2.png` | `assets/app-dev-inventory-demo-v2.png` (762KB) — `/app-dev` 대표 사례 #1 가상 목업 (og:image) |
 | `/data/recipes.json` | `data/recipes.json` (JSON, `Content-Type: application/json`) |
 | `/data/tools.json` | `data/tools.json` (JSON, `Content-Type: application/json`) |
 
@@ -135,3 +139,9 @@ python3 -m http.server 8765
 - `/ai-org` 섹션 1 조직도: 인라인 SVG(구 `실무 6역할` 구조) → **12인 AI 팀 역할 조직도 v2 포스터**(`assets/ai-team-12-org-v2.webp`·`.png`, `alt="12인 AI 팀 역할 조직도 (상시 운영 7 · 교차 검증 3 · 자동화·렌더 2)"`)로 교체. 이미지 클릭 시 원본 PNG 새 창.
 - 제목·설명 문구 구버전 인원 표기(`직원 6명`·`6역할`) → **`12인 AI 팀 (7+3+2)`** 로 동기화.
 - 메인 허브(`index.html`) 구버전 인원 표기 → **`12인 AI 팀`** 으로 통일: 카드 1 소개 `나 혼자 AI 직원 6명 굴리는 법` → `나 혼자 12인 AI 팀 굴리는 법`, 하단 1:1 코칭 CTA `내 업무에 맞춘 AI 직원 6명 하루 완성` → `내 업무에 맞춘 12인 AI 팀 하루 완성`(화면 문구 + `aria-label` 동기화).
+
+### 2027-01-02 업데이트
+- **`/app-dev` 라이브 오픈**: `app-dev.html` 추가(비개발자 앱 개발 사례·가이드 v2 — 대표 사례 ① 통합 재고·생산·대리점 관리 앱 v2.8 본사/대리점 탭 데모 + 직접 제작 앱 3종 + 일반화 5선 + 5단계 가이드 + 복사 프롬프트 + 보안 마스킹 체크리스트). 전 화면 `예시 데이터` 라벨, 실제 회사명·연락처·이메일·내부 별명·내부 URL 0건.
+- **예시 금액 통일**: 상단 총 재고 요약 `₩120,000,000` → **`₩60,000,000`**(표 3행 `₩21,600,000 + ₩19,200,000 + ₩19,200,000 = ₩60,000,000`, 수량 `180 + 160 + 160 = 500 BOX` 정합). 단독 목업 이미지(`assets/app-dev-inventory-demo-v2.png`)도 같은 금액으로 패치.
+- **메인 허브 카드 2 연결**: `비개발자 앱 개발 사례·가이드` `출시 준비` 토스트 → **`href="/app-dev"` · `보기` 배지**로 교체.
+- `app-dev.html`은 `og:image`로 `/assets/app-dev-inventory-demo-v2.png` 연결(본문 데모는 정적 이미지 대신 실제 HTML/CSS 인터랙티브 데모).
